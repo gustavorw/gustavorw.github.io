@@ -1,61 +1,654 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="icon" href="css/icons.ico">
-    <link rel="stylesheet" type="text/css" href="fontawesome/css/all.min.css">
-    <title>Gustavo Rodrigues Wanderley</title>
-</head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#F8FAFC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gustavo Rodrigues">
+  <meta name="description" content="Gustavo Rodrigues — Software Engineer especializado em engenharia mobile, arquitetura de software, micro-apps e soluções offline-first.">
+  <link rel="icon" href="css/icons.ico">
+  <title>Gustavo Rodrigues — Software Engineer | Mobile &amp; Architecture</title>
 
-<body>
-    <div class="content">
-        <div class="image">
-            <img src="https://avatars.githubusercontent.com/u/46036174?v=4" alt="">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gr-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved ? saved === 'dark' : prefersDark;
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', '#0B1120');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#38BDF8',
+            'success': '#10B981',
+            'warning': '#F59E0B',
+            'error': '#EF4444',
+            'light-primary': '#0369A1',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E0F2FE',
+            'light-on-primary-container': '#00354A',
+            'light-secondary': '#334155',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E2E8F0',
+            'light-on-secondary-container': '#1E293B',
+            'light-background': '#F8FAFC',
+            'light-on-background': '#0B1120',
+            'light-surface': '#F8FAFC',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F1F5F9',
+            'light-surface-container': '#FFFFFF',
+            'light-surface-container-high': '#E2E8F0',
+            'light-on-surface': '#0B1120',
+            'light-on-surface-variant': '#475569',
+            'light-outline': '#64748B',
+            'light-outline-variant': '#E2E8F0',
+            'dark-primary': '#38BDF8',
+            'dark-on-primary': '#0B1120',
+            'dark-primary-container': '#0C4A6E',
+            'dark-on-primary-container': '#E0F2FE',
+            'dark-secondary': '#94A3B8',
+            'dark-on-secondary': '#0B1120',
+            'dark-secondary-container': '#1E293B',
+            'dark-on-secondary-container': '#E2E8F0',
+            'dark-background': '#0B1120',
+            'dark-on-background': '#F8FAFC',
+            'dark-surface': '#0B1120',
+            'dark-surface-container-lowest': '#070B14',
+            'dark-surface-container-low': '#111827',
+            'dark-surface-container': '#172033',
+            'dark-surface-container-high': '#1E293B',
+            'dark-on-surface': '#F8FAFC',
+            'dark-on-surface-variant': '#94A3B8',
+            'dark-outline': '#64748B',
+            'dark-outline-variant': '#26334D',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .safe-x {
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    @media (min-width: 768px) {
+      .safe-x {
+        padding-left: max(24px, env(safe-area-inset-left, 0px));
+        padding-right: max(24px, env(safe-area-inset-right, 0px));
+      }
+    }
+
+    @media print {
+      header, #case-modal, #toast-notification, [data-no-print] {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0b1120 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-accent/20 selection:text-light-primary dark:selection:text-dark-primary transition-colors duration-state-change">
+  <div class="min-h-[100dvh] flex flex-col">
+
+    <!-- Header (Desktop & Mobile / iOS Safe Area) -->
+    <header class="sticky top-0 z-40 safe-top border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md">
+      <div class="max-w-[1200px] mx-auto safe-x h-[60px] md:h-[68px] flex items-center justify-between gap-gutter-md md:gap-gutter-lg">
+        <a href="#inicio" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-gutter-xs py-gutter-xs min-h-[44px]">
+          <span class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">GR<span class="text-light-primary dark:text-dark-primary">.</span></span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#inicio" data-i18n="nav.home" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Início</a>
+          <a href="#projetos" data-i18n="nav.projects" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Projetos</a>
+          <a href="#tecnologias" data-i18n="nav.tech" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Tecnologias</a>
+          <a href="#experiencia" data-i18n="nav.experience" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Experiência</a>
+          <a href="#contato" data-i18n="nav.contact" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Contato</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs md:gap-gutter-sm">
+          <button id="lang-toggle" type="button" aria-label="Alternar idioma entre Português e Inglês" class="inline-flex items-center justify-center px-gutter-sm h-[40px] md:h-[36px] min-w-[52px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-accent hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span id="lang-label">PT / EN</span>
+          </button>
+
+          <button id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" class="inline-flex items-center justify-center w-[40px] h-[40px] md:w-[36px] md:h-[36px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer" class="md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span id="menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Nav -->
+      <nav id="mobile-drawer" aria-label="Navegação mobile" class="hidden md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant safe-x py-gutter-md flex-col gap-gutter-xs bg-light-surface-container dark:bg-dark-surface-container">
+        <a href="#inicio" data-i18n="nav.home" class="mobile-nav-link font-label text-label-lg py-gutter-sm px-gutter-sm rounded min-h-[44px] flex items-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">Início</a>
+        <a href="#projetos" data-i18n="nav.projects" class="mobile-nav-link font-label text-label-lg py-gutter-sm px-gutter-sm rounded min-h-[44px] flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">Projetos</a>
+        <a href="#tecnologias" data-i18n="nav.tech" class="mobile-nav-link font-label text-label-lg py-gutter-sm px-gutter-sm rounded min-h-[44px] flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">Tecnologias</a>
+        <a href="#experiencia" data-i18n="nav.experience" class="mobile-nav-link font-label text-label-lg py-gutter-sm px-gutter-sm rounded min-h-[44px] flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">Experiência</a>
+        <a href="#contato" data-i18n="nav.contact" class="mobile-nav-link font-label text-label-lg py-gutter-sm px-gutter-sm rounded min-h-[44px] flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">Contato</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto safe-x py-gutter-xl md:py-section flex flex-col gap-gutter-xl md:gap-[88px]">
+
+      <!-- =========================================================
+           SEÇÃO 1: INÍCIO — HERO, SOLUÇÕES E TECNOLOGIAS
+           ========================================================= -->
+      <div id="inicio" class="flex flex-col gap-gutter-xl md:gap-[72px] scroll-mt-[84px]">
+        <!-- Hero: Mobile & Desktop -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-8 flex flex-col justify-between gap-gutter-lg md:gap-gutter-xl p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Mobile-only compact profile header (from Mobile Stitch Screen) -->
+              <div class="flex lg:hidden items-center gap-gutter-md">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrCw0uJMbnpYqXWWoitupkk-56FafstfvCYksbjA_P60P9SOrqqPTCjgPhIZfvRU1GyOXuN6IgTGhw6vDfhJxQz_AJWP7r2QYyupzRObfWHuhDWTIfxDj2UPyRxg6dYkwWKRf4uvkJ7lCT95aTezvg84p6B6vt_oqXW06fmkJL7HFHHiLwUKHaS5f-Ux1F5SPSRwx4hZSCx6gUyPSTo5d_XBwUAwk7Biaz98G-hSJkYDHQCDNyVzJamFrGDy_BP4JFTTarem6g"
+                  onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/46036174?v=4';"
+                  alt="Gustavo Rodrigues"
+                  class="w-[64px] h-[64px] rounded-full object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0"
+                >
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Gustavo Rodrigues</span>
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Mobile &amp; Software Architecture</span>
+                </div>
+              </div>
+
+              <!-- Badges -->
+              <div class="flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm">
+                <span class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  <span>Software Engineer | Mobile &amp; Software Architecture</span>
+                </span>
+                <span data-i18n="hero.experienceBadge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                  5+ anos de experiência
+                </span>
+                <span data-i18n="hero.segmentsShort" class="inline-flex lg:hidden items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+                  Fintech · Agro · Edu · Mídia
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="hidden lg:block font-title text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Gustavo Rodrigues</p>
+                <h1 data-i18n="hero.title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                  Construindo soluções digitais escaláveis, da arquitetura à produção.
+                </h1>
+              </div>
+
+              <p data-i18n="hero.subtitle" class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+                Especializado em engenharia mobile, arquitetura de software e integração de serviços backend. Atuação em produtos complexos nos segmentos de fintech, agronegócio, educação, mídia e e-commerce.
+              </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-gutter-sm md:gap-gutter-md">
+                <a href="#projetos" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] md:min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span data-i18n="hero.ctaSolutions">Ver soluções</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+                </a>
+
+                <button id="download-cv-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] md:min-h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                  <span data-i18n="hero.ctaCv">Baixar currículo</span>
+                </button>
+              </div>
+
+              <div class="hidden sm:flex items-center gap-gutter-sm">
+                <a href="https://github.com/gustavorw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md h-[40px] rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-accent transition-colors duration-state-change font-mono text-mono-sm">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                </a>
+                <a href="https://www.linkedin.com/in/gustavo-rodrigues-644a35192/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md h-[40px] rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-accent transition-colors duration-state-change font-mono text-mono-sm">
+                  <span>LinkedIn</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop-only Portrait & Segments Card -->
+          <div class="hidden lg:flex lg:col-span-4 flex-col gap-gutter-lg">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="overflow-hidden rounded-md border border-light-outline-variant dark:border-dark-outline-variant aspect-square">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrCw0uJMbnpYqXWWoitupkk-56FafstfvCYksbjA_P60P9SOrqqPTCjgPhIZfvRU1GyOXuN6IgTGhw6vDfhJxQz_AJWP7r2QYyupzRObfWHuhDWTIfxDj2UPyRxg6dYkwWKRf4uvkJ7lCT95aTezvg84p6B6vt_oqXW06fmkJL7HFHHiLwUKHaS5f-Ux1F5SPSRwx4hZSCx6gUyPSTo5d_XBwUAwk7Biaz98G-hSJkYDHQCDNyVzJamFrGDy_BP4JFTTarem6g"
+                  onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/46036174?v=4';"
+                  alt="Retrato profissional de Gustavo Rodrigues"
+                  class="w-full h-full object-cover"
+                >
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-i18n="hero.segmentsTitle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Segmentos de atuação</span>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Fintech</span>
+                  <span data-i18n="seg.agro" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Agronegócio</span>
+                  <span data-i18n="seg.edu" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Educação</span>
+                  <span data-i18n="seg.media" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Mídia</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">E-commerce</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Soluções Entregues (4 Estudos de Caso) -->
+        <section id="projetos" class="flex flex-col gap-gutter-md md:gap-gutter-xl scroll-mt-[84px]">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-i18n="projects.eyebrow" class="font-mono text-mono-sm md:text-mono-md text-light-primary dark:text-dark-primary">01 / Soluções &amp; Estudos de Caso</span>
+            <h2 data-i18n="projects.heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Soluções construídas em produção</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg items-stretch">
+            <!-- Case 1: White Label -->
+            <article class="case-card h-full flex flex-col justify-between gap-gutter-md md:gap-gutter-lg p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:border-accent">
+              <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+                <div class="overflow-hidden rounded border border-light-outline-variant dark:border-dark-outline-variant aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkDLtdjSkZHo6TyOhAD1KPHExJlrZNhlAqNnC8pqTHqJX7-oqqeTMzbtEQmOxZIWwHU2zja3oOeNr5upfjWcvfAizXPKt4e8LxGXxphCeWOIuEkvQ_C9yrK-gafBB0gKEzSw3mhIHMHrOORrab5-D-m3CeNFNN9s24nF0ZHeos8aqKTpDoouzty-xmarU-Qchq348lJmDq6hU0qme2hvmfrGPmrk8Z_L-IQIHzBT044OJWXv9zE8WJndvFGBiYw7J94M_X" alt="Plataforma White Label para corretoras de investimentos" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-i18n="case1.tag" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Fintech · Mercado Financeiro</span>
+                  <h3 data-i18n="case1.title" class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">Plataforma White Label para corretoras de investimentos</h3>
+                </header>
+                <p data-i18n="case1.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Base arquitetural multi-tenant para aplicativos de investimentos personalizáveis por marca, com foco em performance e governança de releases.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm md:pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flutter · White Label</span>
+                <button type="button" data-case="whitelabel" class="open-case-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline min-h-[44px] md:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-gutter-xs">
+                  <span data-i18n="projects.readMore">Ver estudo de caso</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Case 2: ASA -->
+            <article class="case-card h-full flex flex-col justify-between gap-gutter-md md:gap-gutter-lg p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:border-accent">
+              <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+                <div class="overflow-hidden rounded border border-light-outline-variant dark:border-dark-outline-variant aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt7sm7-lcw2t8WkeW3p8SJiI5hYDbHlYOKVc0mYAKpb7PdfjrMm22Na5S_0862f6GpfwR00y85x2fwYlfMR_KMEq2igZm9EXvhu_Ir-LQ9n16HWQcRCvlnfcxruLDrAmFSYuhKJfXkjoRoWXGxvfhf-Sn1tpb1IHSa_vV-ytbfioBSpJSfKFHTXTbfvFQX5PYyohe4jtGKSZOUYV4Y-ngeFCpusmlFOXcrQ45dtw4Go56LVLjJyRKYT2U62-g" alt="ASA Banking e Investimentos com arquitetura de micro-apps" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-i18n="case2.tag" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Banking · Micro-apps</span>
+                  <h3 data-i18n="case2.title" class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">ASA — Banking e Investimentos</h3>
+                </header>
+                <p data-i18n="case2.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Ecossistema financeiro estruturado em micro-apps independentes, permitindo evolução paralela entre squads e isolamento de domínios críticos.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm md:pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Micro-apps · BLoC · CI/CD</span>
+                <button type="button" data-case="asa" class="open-case-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline min-h-[44px] md:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-gutter-xs">
+                  <span data-i18n="projects.readMore">Ver estudo de caso</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Case 3: DigiFarmz -->
+            <article class="case-card h-full flex flex-col justify-between gap-gutter-md md:gap-gutter-lg p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:border-accent">
+              <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+                <div class="overflow-hidden rounded border border-light-outline-variant dark:border-dark-outline-variant aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbw0H7hZzG0G9lTxod5W8BdaJ-vjbpjYyj0NXyiYEXkrhxeWrc4fY8z6n4uW27iyjIxia029HuKFosSOYoCS5A3Az76p3qfu0EGHc6Hh8p3Ntntb3YGypfipMYl4bKAEg3wMqWiau2PojOmzaB7b-rn4GvENzBf6nG3qyw5a8KnaiIF2RpfQi33pBye0lrdRziquDNALNlS5otY2Kawt3dpcxUcDGa9Th1sWbynjitoywzvKtU7H3WWoSZ8tnb3rKkj3U" alt="DigiFarmz Aplicação Offline-first para agronegócio" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-i18n="case3.tag" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Agronegócio · Offline-first</span>
+                  <h3 data-i18n="case3.title" class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">DigiFarmz — Aplicação Offline-first</h3>
+                </header>
+                <p data-i18n="case3.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Aplicação móvel resiliente para operações agrícolas em áreas remotas sem internet, com fila de sincronização e resolução de conflitos.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm md:pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline-first · SQLite · Sync</span>
+                <button type="button" data-case="digifarmz" class="open-case-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline min-h-[44px] md:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-gutter-xs">
+                  <span data-i18n="projects.readMore">Ver estudo de caso</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Case 4: FTeam -->
+            <article class="case-card h-full flex flex-col justify-between gap-gutter-md md:gap-gutter-lg p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change hover:border-accent">
+              <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+                <div class="overflow-hidden rounded border border-light-outline-variant dark:border-dark-outline-variant aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-5C5cjbpya6qmVI2-rbms4DqWQUznwyCqTmxp7gg9jr90YdZtGKewbkkbuCWNBOnZ7nGZeSo6K8kIqfRw4hL2UOTcXzkjIXI_J9gIf9Wqk7EJsQAB0X0JdKlDv5xUGE7RKlvIXv6k8WmNqoWuUE5WvBEtz8dEhtEj_MDMKgJ0ZsxhDbjt9AcRKObJ0PiNYYUgZ0Hl1D9wIP5LIeXoHkxwdw8wpNN9jxchhImkaZBdKWabQXRyAKRVsf0SDAhC" alt="FTeam Aplicações White Label e Design Systems" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-i18n="case4.tag" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Multi-produto · Design Systems</span>
+                  <h3 data-i18n="case4.title" class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">FTeam — White Label &amp; Design Systems</h3>
+                </header>
+                <p data-i18n="case4.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Construção de pacotes compartilhados de UI e temas dinâmicos que aceleram a entrega de novos aplicativos preservando consistência visual.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-sm md:pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Design System · Packages</span>
+                <button type="button" data-case="fteam" class="open-case-btn inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline min-h-[44px] md:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-gutter-xs">
+                  <span data-i18n="projects.readMore">Ver estudo de caso</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tecnologias que Uso (8 Categorias) -->
+        <section id="tecnologias" class="flex flex-col gap-gutter-md md:gap-gutter-xl scroll-mt-[84px]">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-i18n="tech.eyebrow" class="font-mono text-mono-sm md:text-mono-md text-light-primary dark:text-dark-primary">02 / Tecnologias</span>
+            <h2 data-i18n="tech.heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Stack &amp; Especialidades Técnicas</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm md:gap-gutter-md items-stretch">
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Mobile Engineering</h3>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flutter, Dart, Android, iOS, Platform Channels, Design Systems</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Software Architecture</h3>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clean Architecture, Micro-apps, Modularização, SOLID, DDD</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Backend &amp; Integration</h3>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">REST APIs, GraphQL, WebSockets, OAuth2, Firebase</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Offline-first</h3>
+              <p data-i18n="tech.offline" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SQLite, Drift, Sync Engines, Fila de Eventos, Cache Local</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Software Quality</h3>
+              <p data-i18n="tech.quality" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Testes Unitários, Widget &amp; Integração, Golden Tests, Code Review</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">DevOps &amp; Delivery</h3>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CI/CD, GitHub Actions, Fastlane, Codemagic, Store Releases</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Artificial Intelligence</h3>
+              <p data-i18n="tech.ai" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LLMs, AI-assisted Engineering, Integração de APIs de IA</p>
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Technical Leadership</h3>
+              <p data-i18n="tech.leadership" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mentoria, Arquitetura de Squads, RFCs, Alinhamento Técnico</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           SEÇÃO 2: EXPERIÊNCIA PROFISSIONAL & FORMAÇÃO ACADÊMICA
+           ========================================================= -->
+      <section id="experiencia" class="flex flex-col gap-gutter-lg md:gap-gutter-xl pt-gutter-lg md:pt-gutter-xl border-t border-light-outline-variant dark:border-dark-outline-variant scroll-mt-[84px]">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-i18n="exp.eyebrow" class="font-mono text-mono-sm md:text-mono-md text-light-primary dark:text-dark-primary">03 / Trajetória</span>
+          <h2 data-i18n="exp.heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Experiência Profissional &amp; Formação Acadêmica</h2>
         </div>
 
-        <a href="https://github.com/gustavorw" target="_blank" rel="noopener noreferrer">
-            <div class="btn">
-                <p>GITHUB</p>
-                <span class="github"> <i class="fa-brands fa-github"></i></i></span>
-            </div>
-        </a>
-        <a href="https://www.linkedin.com/in/gustavo-rodrigues-644a35192/" target="_blank" rel="noopener noreferrer">
-            <div class="btn">
-                <p>LINKEDIN</p>
-                <span class="linkedin"> <i class="fa-brands fa-linkedin"></i></span>
-            </div>
-        </a>
-        <a href="https://t.me/gustavorw" target="_blank" rel="noopener noreferrer">
-            <div class="btn">
-                <p>TELEGRAM</p>
-                <span class="telegram"><i class="fa-brands fa-telegram"></i></span>
-            </div>
-        </a>
-        <a href="https://www.youtube.com/channel/UCht7eItuoEbKD5t707c29ow" target="_blank" rel="noopener noreferrer">
-            <div class="btn">
-                <p>YOUTUBE</p>
-                <span class="youtube"><i class="fa-brands fa-youtube"></i></span>
-            </div>
-        </a>
-        <a href="https://steamcommunity.com/profiles/76561198841759305/" target="_blank" rel="noopener noreferrer">
-            <div class="btn">
-                <p>STEAM</p>
-                <span class="steam"><i class="fa-brands fa-steam"></i></span>
-            </div>
-        </a>
-        <a href="https://www.beecrowd.com.br/judge/pt/profile/179235" target="_blank" rel="noopener noreferrer">
-            <div class="btn">
-                <p>BEECROWD</p>
-                <span class="bee"><i class="fa-solid fa-code"></i></i>
-                </span>
-            </div>
-        </a>
-        <p class="creator">by gustavorw</p>
-    </div>
-</body>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-start">
+          <!-- Timeline Profissional -->
+          <div class="lg:col-span-7 relative pl-gutter-md md:pl-gutter-xl border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md md:gap-gutter-lg">
+            <article class="relative p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm md:gap-gutter-md">
+              <span class="hidden md:block absolute -left-[39px] top-gutter-lg w-3 h-3 rounded-full bg-accent border-2 border-light-surface dark:border-dark-surface"></span>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">Cedro Technologies</h3>
+                  <p class="font-label text-label-md md:text-label-lg text-light-primary dark:text-dark-primary">Mobile Developer</p>
+                </div>
+                <span data-i18n="exp1.period" class="font-mono text-mono-sm tabular-nums text-light-primary md:text-light-on-surface-variant dark:text-dark-primary md:dark:text-dark-on-surface-variant">Março de 2026 – Atual</span>
+              </div>
+              <p data-i18n="exp1.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Desenvolvimento e evolução de plataformas mobile para o mercado financeiro e corretoras de investimentos, com foco em arquitetura escalável, tempo real e alta confiabilidade.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flutter</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">White Label</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clean Architecture</span>
+              </div>
+            </article>
 
+            <article class="relative p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm md:gap-gutter-md">
+              <span class="hidden md:block absolute -left-[39px] top-gutter-lg w-3 h-3 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant border-2 border-light-surface dark:border-dark-surface"></span>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">CWI Software</h3>
+                  <p data-i18n="exp2.role" class="font-label text-label-md md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Mobile Sênior Developer</p>
+                </div>
+                <span data-i18n="exp2.period" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Julho de 2024 – Fevereiro de 2026</span>
+              </div>
+              <p data-i18n="exp2.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Atuação sênior na construção de soluções de banking e investimentos (ASA) com arquitetura de micro-apps, liderança técnica de entregas e integração com serviços backend.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Micro-apps</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flutter</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CI/CD</span>
+              </div>
+            </article>
+
+            <article class="relative p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm md:gap-gutter-md">
+              <span class="hidden md:block absolute -left-[39px] top-gutter-lg w-3 h-3 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant border-2 border-light-surface dark:border-dark-surface"></span>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">DigiFarmz</h3>
+                  <p class="font-label text-label-md md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Mobile Developer</p>
+                </div>
+                <span data-i18n="exp3.period" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Agosto de 2022 – Junho de 2024</span>
+              </div>
+              <p data-i18n="exp3.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Desenvolvimento de aplicação offline-first para agronegócio de precisão, garantindo coleta de dados em campo sem conectividade e sincronização resiliente.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline-first</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SQLite / Drift</span>
+              </div>
+            </article>
+
+            <article class="relative p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm md:gap-gutter-md">
+              <span class="hidden md:block absolute -left-[39px] top-gutter-lg w-3 h-3 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant border-2 border-light-surface dark:border-dark-surface"></span>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md md:text-title-lg text-light-on-surface dark:text-dark-on-surface">FTeam</h3>
+                  <p class="font-label text-label-md md:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Flutter Specialist</p>
+                </div>
+                <span data-i18n="exp4.period" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Agosto de 2021 – Agosto de 2022</span>
+              </div>
+              <p data-i18n="exp4.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Arquitetura e desenvolvimento de aplicações White Label e Design Systems reutilizáveis para múltiplos clientes nos segmentos de educação, mídia e e-commerce.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Design Systems</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Modularização</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Formação Acadêmica & Certificações -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span data-i18n="edu1.period" class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">2026 – 2028 · Pós-graduação</span>
+              <h3 data-i18n="edu1.title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Especialização em Programação para Dispositivos Móveis</h3>
+              <p data-i18n="edu1.school" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">UTFPR — Universidade Tecnológica Federal do Paraná</p>
+            </div>
+
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span data-i18n="edu2.period" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">2016 – 2021 · Graduação</span>
+              <h3 data-i18n="edu2.title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Bacharelado em Ciência da Computação</h3>
+              <p data-i18n="edu2.school" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">UESPI — Universidade Estadual do Piauí</p>
+            </div>
+
+            <div class="p-gutter-md md:p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <span data-i18n="edu3.tag" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Certificações &amp; Comunidade</span>
+              <h3 data-i18n="edu3.title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Palestras &amp; Treinamentos</h3>
+              <p data-i18n="edu3.desc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Palestra destaque: “Além dos widgets: construindo uma carreira com Flutter”.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 3: CONTATO ÚTIL
+           ========================================================= -->
+      <section id="contato" class="p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md md:gap-gutter-xl scroll-mt-[84px]">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-i18n="contact.eyebrow" class="font-mono text-mono-sm md:text-mono-md text-light-primary dark:text-dark-primary">04 / Contato</span>
+          <h2 data-i18n="contact.heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Vamos conversar sobre engenharia?</h2>
+          <p data-i18n="contact.desc" class="font-body text-body-sm md:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Teresina, Piauí, Brasil · Disponível para projetos estratégicos, liderança técnica e palestras.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm w-full md:w-auto">
+          <a href="mailto:gustavorw03@gmail.com" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] md:min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm md:text-mono-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span>gustavorw03@gmail.com</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="https://www.linkedin.com/in/gustavo-rodrigues-644a35192/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[44px] md:min-h-0 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-accent hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">LinkedIn</a>
+            <a href="https://github.com/gustavorw" target="_blank" rel="noopener noreferrer" class="flex-1 text-center inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[44px] md:min-h-0 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-accent hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant py-gutter-md md:py-gutter-lg safe-bottom">
+      <div class="max-w-[1200px] mx-auto safe-x flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-center sm:text-left">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026 Gustavo Rodrigues · GR</span>
+        <span data-i18n="footer.location" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Teresina, Piauí, Brasil</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Case Study Modal (Accessible on Desktop & Mobile/iOS) -->
+  <div id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-gutter-lg">
+    <div id="case-modal-panel" class="w-full sm:max-w-[640px] max-h-[85dvh] overflow-y-auto rounded-t-xl sm:rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md safe-bottom">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-tag" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"></span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h3>
+        </div>
+        <button id="modal-close" type="button" aria-label="Fechar detalhes" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-accent hover:text-light-on-surface dark:hover:text-dark-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p id="modal-summary" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-i18n="modal.highlightsLabel" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Destaques de arquitetura</span>
+        <ul id="modal-highlights" class="list-disc pl-gutter-lg flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></ul>
+      </div>
+
+      <div id="modal-stack" class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-50 px-gutter-md py-gutter-sm rounded-md bg-light-on-surface dark:bg-dark-surface-container-high text-light-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm shadow-lg safe-bottom"></div>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

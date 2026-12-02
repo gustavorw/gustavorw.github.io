@@ -244,7 +244,7 @@
   function setStoredValue(key, value) {
     try {
       localStorage.setItem(key, value);
-    } catch (e) { }
+    } catch (e) {}
   }
 
   function applyTheme(isDark) {

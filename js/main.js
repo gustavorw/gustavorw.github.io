@@ -420,16 +420,6 @@
         setDrawerOpen(false);
       }
     });
-
-    const cvBtn = document.getElementById('download-cv-btn');
-    if (cvBtn) {
-      cvBtn.addEventListener('click', function () {
-        showToast(translations[currentLang]['toast.printCv']);
-        setTimeout(function () {
-          window.print();
-        }, 250);
-      });
-    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

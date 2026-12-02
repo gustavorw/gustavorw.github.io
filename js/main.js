@@ -13,7 +13,6 @@
       'nav.tech': 'Tecnologias',
       'nav.experience': 'Experiência',
       'nav.contact': 'Contato',
-      'hero.experienceBadge': '5+ anos de experiência',
       'hero.segmentsShort': 'Fintech · Agro · Edu · Mídia',
       'hero.title': 'Construindo soluções digitais escaláveis, da arquitetura à produção.',
       'hero.subtitle': 'Especializado em engenharia mobile, arquitetura de software e integração de serviços backend. Atuação em produtos complexos nos segmentos de fintech, agronegócio, educação, mídia e e-commerce.',
@@ -77,7 +76,6 @@
       'nav.tech': 'Tech Stack',
       'nav.experience': 'Experience',
       'nav.contact': 'Contact',
-      'hero.experienceBadge': '5+ years of experience',
       'hero.segmentsShort': 'Fintech · Agro · Edu · Media',
       'hero.title': 'Building scalable digital solutions, from architecture to production.',
       'hero.subtitle': 'Specialized in mobile engineering, software architecture, and backend service integration. Experience delivering complex products across fintech, agribusiness, education, media, and e-commerce.',
@@ -246,7 +244,7 @@
   function setStoredValue(key, value) {
     try {
       localStorage.setItem(key, value);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function applyTheme(isDark) {
